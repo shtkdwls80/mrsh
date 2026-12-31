@@ -84,7 +84,7 @@ nav a{text-decoration:none;padding:10px 0}nav .btn{min-height:44px;padding:0 18p
     <p>오래된 장부가액은 회사를 실제보다 약해 보이게 할 수 있습니다. 자산재평가는 그 차이를 자본으로 되돌려 놓는 일입니다.</p>
     <div class="cta"><a class="btn" href="#simulator">부채비율 변화 보기</a><a class="btn o" href="#estimate">간단 견적내기</a></div>
   </div>
-  <canvas id="land" role="img" aria-label="장부가액 100억원인 토지가 현재 시세 200억원으로 솟아오르는 입체 그림"></canvas>
+  <canvas id="land" role="img" aria-label="장부가액 100억원인 토지가 현재 시세 170억원으로 솟아오르는 입체 그림"></canvas>
 </section>
 
 <style>
@@ -104,32 +104,32 @@ nav a{text-decoration:none;padding:10px 0}nav .btn{min-height:44px;padding:0 18p
 .col{height:100%;display:flex;flex-direction:column;justify-content:flex-end}
 .col i{font-style:normal;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:15px;font-weight:500;white-space:nowrap;transition:height .5s cubic-bezier(.2,.8,.2,1)}
 .d{background:#b9b6cc}.g{background:var(--sky);color:#0d0830;font-weight:700!important}.e{background:var(--ink);color:#fff}
-.cap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,44px);text-align:center;font-size:15px;padding-top:8px}
+.cap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,44px);text-align:center;font-size:15px;padding-top:8px}.cap b{display:block;font-size:17px}
 #msg{margin-top:16px;font-weight:500;min-height:3.3em}
 @media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}.view{order:-1;margin:0 -20px}.bars{height:210px;min-height:210px;flex:none}}
 </style>
 <section class="band" id="simulator">
   <h2>같은 회사, 같은 자산.<br>부채비율은 달라집니다</h2>
-  <p class="lead">장부가액 100억원인 토지의 현재 시세가 100억원에서 200억원으로 오를 때의 변화입니다. 부채와 자본은 귀사의 숫자로 바꿔 보십시오.</p>
+  <p class="lead">장부가액 100억원인 토지의 현재 시세가 100억원에서 170억원으로 오를 때의 변화입니다. 부채와 자본은 귀사의 숫자로 바꿔 보십시오.</p>
   <div class="sim">
     <div>
       <div class="f"><p class="fix"><span>토지 장부가액 (고정)</span><b>100억원</b></p></div>
-      <div class="f"><label for="mkt">현재 시세<output id="mkt-v">200억원</output></label><input type="range" id="mkt" min="100" max="200" step="1" value="200"><div class="ticks" aria-hidden="true"><span>100억원</span><span>200억원</span></div><button type="button" class="play" id="play">일시정지</button></div>
-      <div class="f"><label for="debt">부채총계<output id="debt-v">100억원</output></label><input type="range" id="debt" min="10" max="500" step="10" value="100"></div>
-      <div class="f"><label for="eq">자본총계<output id="eq-v">100억원</output></label><input type="range" id="eq" min="10" max="500" step="10" value="100"></div>
+      <div class="f"><label for="mkt">현재 시세<output id="mkt-v">170억원</output></label><input type="range" id="mkt" min="100" max="170" step="1" value="170"><div class="ticks" aria-hidden="true"><span>100억원</span><span>170억원</span></div><button type="button" class="play" id="play">일시정지</button></div>
+      <div class="f"><label for="debt">부채총계<output id="debt-v">50억원</output></label><input type="range" id="debt" min="10" max="500" step="10" value="50"></div>
+      <div class="f"><label for="eq">자본총계 (재평가 전)<output id="eq-v">100억원</output></label><input type="range" id="eq" min="10" max="500" step="10" value="100"></div>
       <p class="note" style="margin-top:18px">이해를 돕기 위한 단순 계산입니다. 이연법인세 등은 반영하지 않았으며, 실제 결과는 감정평가액과 회계처리에 따라 달라집니다.</p>
     </div>
     <div class="view" id="view">
       <div class="ratio">
-        <div><small>재평가 전</small><b id="r0">100%</b></div>
+        <div><small>재평가 전</small><b id="r0">50%</b></div>
         <svg viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 8h31M24 1l7 7-7 7"/></svg>
-        <div class="to"><small>재평가 후 부채비율</small><b id="r1">50%</b></div>
+        <div class="to"><small>재평가 후 부채비율</small><b id="r1">29%</b></div>
       </div>
       <div class="bars" aria-hidden="true">
         <div class="col"><i class="d" id="d0"></i><i class="e" id="e0"></i></div>
         <div class="col"><i class="d" id="d1"></i><i class="g" id="g1"></i><i class="e" id="e1"></i></div>
       </div>
-      <div class="cap" aria-hidden="true"><span>재평가 전</span><span>재평가 후</span></div>
+      <div class="cap" aria-hidden="true"><span>재평가 전<b id="c0"></b></span><span>재평가 후<b id="c1"></b></span></div>
       <p id="msg"></p>
     </div>
   </div>
@@ -415,18 +415,18 @@ const sim=()=>{
   for(const [k,v] of [['mkt',M],['debt',D],['eq',E]]){$(k+'-v').textContent=won(v)+'억원';$(k).setAttribute('aria-valuetext',won(v)+'억원')}
   const pc=(d,e)=>e>0?won(Math.round(d/e*100))+'%':'자본잠식';
   $('r0').textContent=pc(D,E);$('r1').textContent=pc(D,E1);
-  const top=(D+E+100)*1.03;
+  const top=(D+E+70)*1.03;
   const set=(id,v,t)=>{const h=Math.max(v,0)/top*100;$(id).style.height=h+'%';$(id).textContent=h>9?`${t} ${won(v)}억`:''};
-  set('d0',D,'부채');set('e0',E,'자본');set('d1',D,'부채');set('g1',G,'재평가 증가');set('e1',G<0?E1:E,'자본');
-  $('msg').textContent=G>0?`장부에 없던 ${won(G)}억원이 자본으로 드러납니다.`:'현재 시세가 장부가액과 같아 아직 변화가 없습니다.';
+  set('d0',D,'부채');set('e0',E,'자본');set('d1',D,'부채');set('g1',G,'재평가 증가');set('e1',E,G>0?'기존 자본':'자본');$('c0').textContent=`자본총계 ${won(E)}억`;$('c1').textContent=`자본총계 ${won(E1)}억`;
+  $('msg').textContent=G>0?`장부에 없던 ${won(G)}억원이 더해져 자본총계가 ${won(E)}억원에서 ${won(E1)}억원으로 늘어납니다.`:'현재 시세가 장부가액과 같아 아직 변화가 없습니다.';
 };
 for(const k of ['mkt','debt','eq'])$(k).addEventListener('input',sim);
 sim();
-/* 현재 시세 100억 → 200억 반복 재생: 멈춤 0.9초, 상승 4.2초, 멈춤 2.2초, 복귀 0.9초 */
+/* 현재 시세 100억 → 170억 반복 재생: 멈춤 0.9초, 상승 4.2초, 멈춤 2.2초, 복귀 0.9초 */
 let on=!calm,vis=false,at=0,last=0,id=0;const T=[900,5100,7300,8200],sm=x=>x*x*(3-2*x);
 const step=now=>{at=(at+Math.min(now-last,60))%T[3];last=now;
   const p=at<T[0]?0:at<T[1]?sm((at-T[0])/(T[1]-T[0])):at<T[2]?1:1-sm((at-T[2])/(T[3]-T[2]));
-  $('mkt').value=Math.round(100+100*p);sim();id=on&&vis?requestAnimationFrame(step):0};
+  $('mkt').value=Math.round(100+70*p);sim();id=on&&vis?requestAnimationFrame(step):0};
 const run=()=>{$('play').textContent=on?'일시정지':'변화 재생';$('view').classList.toggle('run',on);
   if(on&&vis&&!id){last=performance.now();id=requestAnimationFrame(step)}else if(!on&&id){cancelAnimationFrame(id);id=0}};
 $('play').addEventListener('click',()=>{on=!on;run()});
@@ -555,13 +555,13 @@ function draw(t){
     const w=(Math.sin(i*1.7+j*2.3)+1)*.13+(Math.sin(t/1100-(i+j)*.55)+1)*.13,h=tw*(.08+w+near*.75);
     box(i,j,1,0,h,near>.15?'#5a50a0':(i*7+j*3)%5==0?'#443b85':'#372f72','#2a2360','#241d55')};
   for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(i<A||j<A)cell(i,j);
-  const u=tw*1.1,q=t%T[3],g=calm?1:q<T[0]?0:q<T[1]?sm((q-T[0])/(T[1]-T[0])):q<T[2]?1:1-sm((q-T[2])/(T[3]-T[2])),b=u,top=b+u*g;
+  const u=tw*1.1,q=t%T[3],g=calm?1:q<T[0]?0:q<T[1]?sm((q-T[0])/(T[1]-T[0])):q<T[2]?1:1-sm((q-T[2])/(T[3]-T[2])),b=u,top=b+u*.7*g;
   if(g>0)box(A,A,3,b,top,'#5cc9f7','#00a0e3','#0082ba');
   box(A,A,3,0,b,g>0?'#00000000':'#ffffff','#f4f3fa','#c6c2dc');
   for(let i=A;i<N;i++)for(let j=A;j<N;j++)if(i>Z||j>Z)cell(i,j);
   const l=P(A,A+3,b),r=P(A+3,A,top);
   tag(l[0],l[1],-1,'장부가액','100억원');
-  if(g>.02)tag(r[0],r[1],1,'현재 시세',Math.round(100+100*g)+'억원');
+  if(g>.02)tag(r[0],r[1],1,'현재 시세',Math.round(100+70*g)+'억원');
 }
 const loop=now=>{draw(Math.max(0,now-start));raf=seen&&!document.hidden?requestAnimationFrame(loop):0};
 const go=()=>{if(!calm&&!raf&&seen&&!document.hidden)raf=requestAnimationFrame(loop)};
