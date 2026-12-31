@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>미래새한 자산재평가</title>
+<meta name="claude:search" content="미래새한감정평가법인 경남지사의 기업 자산재평가 안내 페이지. 부채비율 변화와 감정평가 수수료를 직접 움직여 계산해 보고, 전화나 카카오톡으로 상담하고, 자산 유형별로 파일을 고르거나 직접 입력해 간단 견적 요청서를 만드는 모바일 우선 랜딩 페이지. 남색 바탕에 토지 블록이 솟아오르는 입체 그림이 첫 화면에 나온다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="토지의 현실가치는 올랐는데, 장부의 가치는 그대로입니까? 자산재평가로 달라지는 부채비율을 직접 확인해 보세요.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#1c1545;--deep:#1c1545;--sky:#00a0e3;--pale:#e3f4fc;--line:#cfd3e2;--mute:#55516f;--skyink:#0077ad}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2{font-weight:700;line-height:1.22;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(29px,4.4vw,46px)}
+.band{padding:clamp(60px,8vw,112px) max(20px,calc((100vw - 1180px)/2))}
+.lead{margin-top:16px;color:var(--mute);max-width:36em}
+.note{font-size:14px;line-height:1.6;color:var(--mute)}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:4px;font:inherit;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;background:var(--sky);color:#0d0830}
+.btn.w{background:#fff}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sky);cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{display:none}
+.intro #intro{display:block;position:fixed;inset:0;z-index:99;cursor:pointer;overflow:hidden;animation:gone 0s 7s forwards}
+@keyframes gone{to{visibility:hidden}}
+#intro .sheet{position:absolute;inset:0;background:#fff}
+#stage{position:absolute;left:50%;top:50%;width:14em;height:4.4em;margin:-2.6em 0 0 -7em;font:400 min(6.4vw,46px)/1.05 Arial,Helvetica,"Liberation Sans",sans-serif;color:#1f1544;white-space:nowrap}
+#stage svg{position:absolute;left:0;top:0;width:4.4em;height:4.4em;transform-origin:0 0;overflow:hidden;background:#fff}
+#stage p{position:absolute;margin:0;top:-.08em}
+#stage p>span{display:block;opacity:0}
+#s1{left:1.3em}#s1>span+span{padding-left:1.42em}#s2{left:5.05em}
+#skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:20px;min-height:44px;padding:0 16px;border:0;background:none;color:var(--mute);font:inherit;font-size:15px;cursor:pointer}
+</style>
+<script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&Element.prototype.animate)document.documentElement.classList.add('intro')</script>
+<div id="intro">
+  <div class="sheet"></div>
+  <div id="stage">
+    <p id="s1"><span><b>M</b>ake a better</span><span><b>S</b>ociety with</span></p>
+    <p id="s2"><span><b>M</b>aster <b>S</b>olution</span><span><b>M</b>ulti <b>S</b>ervice</span><span><b>M</b>ember of <b>S</b>ociety</span></p>
+    <svg id="mk" viewBox="0 0 200 200" role="img" aria-label="MS 회사 심볼">
+      <path fill="#00a0e2" d="M0 118 24.3 100.5V59.3L45 66.5 74.2 46V152.8L162 184.3 200 157.5V200H0Z"/>
+      <path fill="#00a0e2" d="M0 0H111.5L45 48.5 0 32.5Z"/>
+      <path fill="#1f1544" d="M113 0H200V132Q199 130 196 128.6L146 110.6Q142.3 109 142.3 106V103.5Q142.3 99 146.5 100.3L185.5 114.3V98.3L124.5 76.4Q118.3 75 118.3 81V111Q118.3 115 122 116.3L158 129.3Q162.2 131 162.2 135V158.7L113 141Z"/>
+    </svg>
+  </div>
+  <button id="skip" type="button">건너뛰기</button>
+</div>
+
+<style>
+header{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:11px;padding:10px max(20px,calc((100vw - 1180px)/2));background:#fff}
+header img{width:40px;height:40px;display:block}
+header b{line-height:1.25;font-size:16px}header b span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+nav{margin-left:auto;display:flex;gap:26px;align-items:center;font-size:16px}
+nav a{text-decoration:none;padding:10px 0}nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(max-width:960px){nav a:not(.btn){display:none}}
+</style>
+<header>
+  <img id="hlogo" src="logo.png" alt="미래새한 MS 로고">
+  <b>미래새한감정평가법인<span>경남지사</span></b>
+  <nav><a href="#simulator">부채비율 계산</a><a href="#why-us">선택 이유</a><a href="#fee">수수료</a><a href="#faq">자주 묻는 질문</a><a href="#estimate">간단 견적</a><a class="btn" href="#contact">상담하기</a></nav>
+</header>
+
+<style>
+.hero{position:relative;background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;min-height:max(520px,min(720px,calc(100svh - 60px)));padding-left:max(20px,calc((100vw - 1180px)/2));overflow:hidden}
+.hero h1{font-size:clamp(28px,3.45vw,46px)}
+.hero p{margin:20px 0 30px;font-size:18px;color:#d8d5ea;max-width:25em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+#land{display:block;position:absolute;right:0;top:0;width:52.8%;height:100%;touch-action:pan-y}
+@media(max-width:860px){.hero{display:block;padding:40px 0 0;min-height:0}.hero>div{padding:0 20px}.hero h1{font-size:min(7vw,46px)}.hero p{margin:16px 0 24px;font-size:17px}#land{position:static;width:100%;height:350px}}
+</style>
+<section class="hero">
+  <div>
+    <h1>토지의 현실가치는 올랐는데,<br>장부의 가치는 그대로입니까?</h1>
+    <p>오래된 장부가액은 회사를 실제보다 약해 보이게 할 수 있습니다. 자산재평가는 그 차이를 자본으로 되돌려 놓는 일입니다.</p>
+    <div class="cta"><a class="btn" href="#simulator">부채비율 변화 보기</a><a class="btn o" href="#estimate">간단 견적내기</a></div>
+  </div>
+  <canvas id="land" role="img" aria-label="장부가액 100억원인 토지가 현재 시세 200억원으로 솟아오르는 입체 그림"></canvas>
+</section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);margin-top:44px;align-items:stretch}
+.sim label{display:flex;justify-content:space-between;align-items:baseline;font-weight:500}
+.sim output{font-weight:700;font-size:21px}
+.f+.f{margin-top:12px}
+.fix{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;padding-bottom:12px;border-bottom:1.5px solid var(--line);margin-bottom:18px}.fix b{font-size:21px}
+.play{min-height:44px;margin-top:8px;padding:0 18px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:inherit;font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.view.run .col i{transition:none}
+.view{background:var(--pale);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column}
+.ratio{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.ratio div{line-height:1.1}.ratio small{display:block;font-size:15px;margin-bottom:6px;color:var(--mute)}
+.ratio b{font-size:clamp(28px,4vw,40px);font-weight:500}.ratio .to b{font-size:clamp(52px,8vw,88px);font-weight:700;letter-spacing:-.04em}
+.ratio svg{width:34px;margin-bottom:12px}
+.bars{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,44px);height:270px;min-height:270px;margin-top:24px;align-items:end;border-bottom:2px solid var(--ink)}
+.col{height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.col i{font-style:normal;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:15px;font-weight:500;white-space:nowrap;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.d{background:#b9b6cc}.g{background:var(--sky);color:#0d0830;font-weight:700!important}.e{background:var(--ink);color:#fff}
+.cap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,44px);text-align:center;font-size:15px;padding-top:8px}
+#msg{margin-top:16px;font-weight:500;min-height:3.3em}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}.view{order:-1;margin:0 -20px}.bars{height:210px;min-height:210px;flex:none}}
+</style>
+<section class="band" id="simulator">
+  <h2>같은 회사, 같은 자산.<br>부채비율은 달라집니다</h2>
+  <p class="lead">장부가액 100억원인 토지의 현재 시세가 100억원에서 200억원으로 오를 때의 변화입니다. 부채와 자본은 귀사의 숫자로 바꿔 보십시오.</p>
+  <div class="sim">
+    <div>
+      <div class="f"><p class="fix"><span>토지 장부가액 (고정)</span><b>100억원</b></p></div>
+      <div class="f"><label for="mkt">현재 시세<output id="mkt-v">200억원</output></label><input type="range" id="mkt" min="100" max="200" step="1" value="200"><div class="ticks" aria-hidden="true"><span>100억원</span><span>200억원</span></div><button type="button" class="play" id="play">일시정지</button></div>
+      <div class="f"><label for="debt">부채총계<output id="debt-v">100억원</output></label><input type="range" id="debt" min="10" max="500" step="10" value="100"></div>
+      <div class="f"><label for="eq">자본총계<output id="eq-v">100억원</output></label><input type="range" id="eq" min="10" max="500" step="10" value="100"></div>
+      <p class="note" style="margin-top:18px">이해를 돕기 위한 단순 계산입니다. 이연법인세 등은 반영하지 않았으며, 실제 결과는 감정평가액과 회계처리에 따라 달라집니다.</p>
+    </div>
+    <div class="view" id="view">
+      <div class="ratio">
+        <div><small>재평가 전</small><b id="r0">100%</b></div>
+        <svg viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 8h31M24 1l7 7-7 7"/></svg>
+        <div class="to"><small>재평가 후 부채비율</small><b id="r1">50%</b></div>
+      </div>
+      <div class="bars" aria-hidden="true">
+        <div class="col"><i class="d" id="d0"></i><i class="e" id="e0"></i></div>
+        <div class="col"><i class="d" id="d1"></i><i class="g" id="g1"></i><i class="e" id="e1"></i></div>
+      </div>
+      <div class="cap" aria-hidden="true"><span>재평가 전</span><span>재평가 후</span></div>
+      <p id="msg"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.why{background:var(--sky);color:#0d0830}
+.why .lead{color:#0d0830}
+/* 스크롤 등장 효과: .fx는 스크립트가 붙이므로 스크립트가 없으면 모두 그대로 보인다 */
+.why{overflow:clip}
+.flow mark{color:inherit;background:linear-gradient(#fff,#fff) 0 92%/100% 36% no-repeat;padding:0 4px;margin-left:-4px}
+.keep p{border-top:5px solid #0d0830;padding-top:14px}
+.fx .a{opacity:0}
+.fx.in .a{animation:.8s cubic-bezier(.16,.8,.24,1) both}
+.fx.in .l{animation-name:fromL}.fx.in .l2{animation-delay:.18s}
+.fx.in .f3{animation:fadeIn 1.3s ease .55s both}
+.fx.in .r{animation:fromR 1s cubic-bezier(.2,.8,.2,1) 1s both}
+.fx.in .r mark{animation:hl .6s ease-out 1.75s both}
+.fx.in .u{animation:fromB .95s cubic-bezier(.2,.8,.2,1) var(--w,0ms) both}
+.fx.in .u:nth-child(2){animation-delay:calc(var(--w,0ms) + .2s)}.fx.in .u:nth-child(3){animation-delay:calc(var(--w,0ms) + .4s)}
+@keyframes fromL{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fromR{0%{opacity:0;transform:translateX(120px)}60%{opacity:1;transform:scale(1.1)}100%{opacity:1;transform:none}}
+@keyframes hl{from{background-size:0 36%}to{background-size:100% 36%}}
+@keyframes fromB{0%{opacity:0;transform:translateY(80px)}65%{opacity:1;transform:translateY(-6px) scale(1.04)}100%{opacity:1;transform:none}}
+.flow{list-style:none;margin-top:44px;border-top:2px solid #0d0830}
+.flow li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,5fr);gap:20px;padding:24px 0;border-bottom:1.5px solid #0d0830;align-items:center}
+.flow span{font-size:18px}.flow b{transform-origin:0 50%;font-size:clamp(23px,2.6vw,31px);line-height:1.3;letter-spacing:-.02em}
+.flow span+span{display:flex;gap:14px;align-items:center}.flow svg{width:30px;flex:none}
+.keep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.keep b{display:block;font-size:21px}
+@media(max-width:700px){.flow li{grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 0}.keep{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<section class="band why" id="why">
+  <div class="show"><h2 class="a l">금리와 신용이 부담일수록, 먼저 장부를 보십시오</h2>
+  <p class="lead a l l2">취득 당시의 장부가액이나 오래전 재평가액을 그대로 쓰고 있다면, 내지 않아도 될 이자를 내고 있을 수 있습니다.</p></div>
+  <ul class="flow" id="flow"></ul>
+  <div class="keep show">
+    <p class="a u"><b>법인세는 그대로</b>세법상 장부가액은 평가 전 금액으로 유지되어, 재평가로 법인세가 달라지지 않습니다.</p>
+    <p class="a u"><b>순이익도 그대로</b>토지의 가치 증가분은 당기순이익이 아니라 기타포괄손익으로 자본에 반영됩니다.</p>
+    <p class="a u"><b>매년 할 필요 없음</b>시세 변동이 크지 않다면 3~5년 주기로 충분합니다.</p>
+  </div>
+</section>
+
+<style>
+.us{background:var(--deep);color:#fff}
+.us .lead,.us .note{color:#c9c5e0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:48px 0 12px}
+.figs dt{order:2;color:#c9c5e0;font-size:16px;line-height:1.5}
+.figs div{display:flex;flex-direction:column}
+.figs dd{font-size:clamp(46px,6.6vw,84px);font-weight:700;line-height:1.1;letter-spacing:-.05em;color:#fff;white-space:nowrap}
+.figs dd small{font-size:.38em;letter-spacing:0;margin-left:3px}
+.qa{margin-top:52px}
+.qa div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding:26px 0;border-top:1px solid #57507f}
+.qa h3{font-size:clamp(21px,2.4vw,27px);line-height:1.35;letter-spacing:-.02em}
+.qa p b{color:#6fd0fa;font-weight:700}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.qa div{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--pale);padding-bottom:0;overflow:clip}
+.stairs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;margin-top:12px}
+.stairs li{padding:26px clamp(18px,2.4vw,32px);font-size:18px;line-height:1.55}
+.stairs b{display:block;font-size:clamp(23px,2.5vw,31px);line-height:1.3;letter-spacing:-.02em;margin-bottom:10px}
+.stairs li:nth-child(1){background:#fff;min-height:200px}.stairs li:nth-child(2){background:var(--sky);color:#0d0830;min-height:290px}.stairs li:nth-child(3){background:var(--deep);color:#fff;min-height:380px}
+.wall ul{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin-top:40px;padding:1px}
+.wall li{background:#fff;box-shadow:0 0 0 1px var(--line);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.wall img{display:block;height:auto}
+.wall .next{background:var(--sky);color:#0d0830;font-weight:700;font-size:clamp(17px,1.9vw,23px);line-height:1.35;text-align:center}
+.close{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center;margin-top:40px}
+.close p{font-size:clamp(22px,2.7vw,32px);font-weight:700;line-height:1.4;letter-spacing:-.02em}
+.close .btn{min-height:60px;padding:0 34px}
+#fee{border-top:1px solid var(--line)}
+.fx.in .pop{animation:pop .6s cubic-bezier(.2,.8,.2,1) calc(var(--i)*55ms) both}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@media(max-width:760px){.stairs{grid-template-columns:minmax(0,1fr);margin:32px -20px 0}.stairs li:nth-child(n){min-height:0;padding:26px 20px}.stairs li:nth-child(2){margin-left:9%}.stairs li:nth-child(3){margin-left:18%}
+.wall ul{grid-template-columns:repeat(3,minmax(0,1fr))}.close{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band us" id="why-us">
+  <h2>은행과 감사인이 들여다볼 숫자입니다. 그래서 누가 평가했는지가 중요합니다</h2>
+  <dl class="figs">
+    <div><dt>감정평가업계 매출<br>(2022·2023년, 2년 연속)</dt><dd><span data-n="1">1</span><small>위</small></dd></div>
+    <div><dt>소속 감정평가사</dt><dd><span data-n="229">229</span><small>명</small></dd></div>
+    <div><dt>보유 평가·거래·지역 데이터</dt><dd><small style="margin:0 4px 0 0">약</small><span data-n="350">350</span><small>만 건</small></dd></div>
+    <div><dt>기업 신용평가등급<br>(2020~2025년 유지)</dt><dd>AA-</dd></div>
+  </dl>
+  <div class="qa">
+    <div><h3>은행이 이 평가서를 믿어 줄까요?</h3><p><b>1금융권 공신력 1등급.</b> 국민·신한·우리·하나·농협·기업은행 등에서 인정받는, 국토교통부 인가 대형감정평가법인입니다.</p></div>
+    <div><h3>금액의 근거를 설명할 수 있을까요?</h3><p><b>데이터로 산정하고, 다시 심사합니다.</b> 빅데이터 시장분석 프로그램 MS-MAP과 전국 현장조사 자료로 평가하고, 10년 이상 경력자 중심의 자체심사를 거칩니다.</p></div>
+    <div><h3>다음 재평가 때도 맡길 수 있을까요?</h3><p><b>1989년부터 이어 왔습니다.</b> 재평가는 한 번으로 끝나지 않습니다. 3~5년 뒤에도 같은 자리에서 이력을 이어받을 곳이 필요합니다.</p></div>
+    <div><h3>지방 사업장도 꼼꼼히 봐 줄까요?</h3><p><b>창원에 있습니다.</b> 경남지사장인 감정평가사가 직접 총괄하고, 사업장이 여러 지역에 있으면 전국 본사·지사 17곳이 함께 움직입니다.</p></div>
+  </div>
+</section>
+<section class="band step" id="why-mirae">
+  <div class="show"><h2 class="a l">왜 &#8288;㈜&#8288;미래새한<wbr>감정평가법인일까요?</h2>
+  <p class="lead a l l2">친절한 상담은 시작일 뿐입니다. 저희는 그다음을 준비합니다.</p></div>
+  <ul class="stairs show">
+    <li class="a u"><b>기업을 향해<br>한 걸음 더 걷습니다</b>자료만 기다리지 않고 먼저 움직입니다.</li>
+    <li class="a u"><b>기업의 입장에서<br>고민합니다</b>평가 결과가 경영에 어떤 의미인지 함께 살핍니다.</li>
+    <li class="a u"><b>기업에 꼭 필요한 것을<br>생각합니다</b>어떤 자산을 언제 평가해야 실익이 있는지부터 따져 봅니다.</li>
+  </ul>
+</section>
+<section class="band wall" id="clients">
+  <h2>이런 기업들과 일해 왔고, 지금도 함께하고 있습니다</h2>
+  <p class="lead">기준이 까다로운 기업일수록 아무 곳에나 평가를 맡기지 않습니다. 한 번의 의뢰로 끝나지 않고 이어지는 협력이 저희의 신뢰성과 진정성을 말해 줍니다.</p>
+  <ul id="wall" class="show"></ul>
+  <div class="close"><p>이 기업들과 쌓아 온 신뢰와 기업에 대한 이해, 귀사의 파트너가 되기에도 충분합니다.</p><a class="btn" href="#contact">우리 회사도 상담하기</a></div>
+</section>
+
+<style>
+.fee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:center}
+.fee .big{font-size:clamp(42px,6vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.fee .big small{font-size:.4em;letter-spacing:0}
+.fee label{font-weight:500}.fee label output{display:block;font-size:30px;font-weight:700}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.fb{margin-top:20px}.fb p{display:flex;justify-content:space-between;font-weight:500}
+.fb i{display:block;height:34px;background:#b9b6cc}.cut{display:flex;height:40px;margin-top:4px}
+.fb .cut i{flex:none;height:100%;width:var(--d);background:var(--sky)}
+.gap{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#d3122a;font-weight:700;font-size:16px;white-space:nowrap}
+.gap::before{content:"";position:absolute;inset:0;border:2.5px dashed #e5192d;background:#ffe9eb}
+.gap span{position:relative}
+.fx .cut i{width:100%}
+.fx.in .cut i{width:var(--d);animation:cut 1.1s cubic-bezier(.6,0,.2,1) .35s both}
+.fx.in .gap::before{animation:blink 1.3s ease-in-out 1.5s infinite}
+.fx.in .gap span{animation:pop .5s cubic-bezier(.2,.8,.2,1) 1.3s both}
+@keyframes cut{from{width:100%}to{width:var(--d)}}
+@keyframes blink{50%{opacity:.12}}
+@media(max-width:760px){.fee{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="fee">
+  <h2>자산재평가라면, 수수료는 절반 수준까지 낮아집니다</h2>
+  <div class="fee">
+    <div>
+      <label for="amt">예상 감정평가액<output id="amt-v">100억원</output></label>
+      <input type="range" id="amt" min="0" max="7" step="1" value="4">
+      <div class="ticks" aria-hidden="true"><span>10억원</span><span>1,000억원</span></div>
+      <div class="fb"><p><span>기준 수수료</span><span id="f0"></span></p><i></i></div>
+      <div class="fb show" id="fb2"><p><span>최대 할인 적용 수수료</span><b id="f1"></b></p><div class="cut" id="cut"><i></i><div class="gap"><span id="off"></span></div></div></div>
+    </div>
+    <div aria-live="polite"><p>최대 할인 적용 시 절감액</p><p class="big"><span id="save"></span><small>원</small></p><p id="pct" style="font-weight:500;margin-top:8px"></p></div>
+  </div>
+  <p class="note" style="margin-top:32px;max-width:60em">자산재평가 목적의 감정평가에 한하며, 실비(여비, 공부발급비 등)와 부가세는 별도입니다. 국토교통부공고 제2026-145호(2026.02.09) 「감정평가법인 등의 보수에 관한 기준」에 따른 예시입니다.</p>
+</section>
+
+<style>
+.faq{background:var(--pale)}
+.faq details{border-top:1.5px solid var(--ink)}.faq details:last-child{border-bottom:1.5px solid var(--ink)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:19px;font-weight:700;line-height:1.45}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;font-weight:400;line-height:1}.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 44px 24px 0;max-width:44em}
+</style>
+<section class="band faq" id="faq">
+  <h2 style="margin-bottom:32px">자주 묻는 질문</h2>
+  <div id="faqs">
+  <details open><summary>어떤 자산을 재평가하나요?</summary><p>토지, 건물, 기계장치, 구축물 등에서 자산군별로 선택할 수 있습니다. 가치 증가액이 크고 회계처리가 간단한 토지를 가장 많이 선택합니다. 다만 선택한 자산군은 전체를 함께 재평가해야 합니다.</p></details>
+  <details><summary>건물도 함께 하는 것이 좋을까요?</summary><p>건물은 감가상각이 있어 재평가 목적과 잔여내용연수에 따라 실익이 달라집니다. 실익을 먼저 검토한 뒤 진행합니다.</p></details>
+  <details><summary>매년 재평가를 해야 하나요?</summary><p>한 번 선택하면 주기적으로 해야 하지만, 반드시 매년은 아닙니다. 공정가액이 자주, 급격하게 변하면 매년, 변동이 작으면 3~5년 주기로 할 수 있습니다.</p></details>
+  <details><summary>시세가 장부가액보다 낮으면 어떻게 되나요?</summary><p>증가액은 자본으로 처리하지만, 감소액은 재평가 시점에 당기손실로 인식합니다. 의뢰 전에 예상 시세를 먼저 확인하는 것이 좋습니다.</p></details>
+  <details><summary>재평가하면 세금이 늘어나나요?</summary><p>늘거나 줄지 않습니다. 법인세법에 따라 재평가한 유형자산의 세법상 장부가액은 평가 전 금액으로 하므로, 재평가로 법인세가 달라지지 않습니다.</p></details>
+  </div>
+</section>
+
+<style>
+.est{margin-top:44px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:clamp(28px,4vw,56px);align-items:start}
+.est h3.t,.sub{margin:0;font-size:clamp(24px,2.8vw,32px);line-height:1.3;letter-spacing:-.02em}
+.sub{margin-top:clamp(52px,7vw,84px)}
+#form{background:#fff;color:var(--ink);padding:clamp(22px,3vw,40px) clamp(18px,3vw,40px)}
+#form fieldset{border:0;margin:0 0 36px;padding:0}
+#form legend{padding:0;font-size:21px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}#form legend small{font-weight:400;font-size:15px;color:var(--mute);letter-spacing:0;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.mode label{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:4px;font-weight:500;cursor:pointer}
+.chips input,.mode input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chips label:has(:checked),.mode label:has(:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.chips label:has(:focus-visible),.mode label:has(:focus-visible),.drop:has(:focus-visible){outline:3px solid var(--sky);outline-offset:3px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.mode label{min-height:54px;padding:0 8px}
+#form input:not([type=checkbox]):not([type=radio]):not([type=file]),#form textarea{display:block;width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #8b87a3;border-radius:4px;background:#fff;color:inherit;font:inherit;font-size:16px;margin-top:4px}
+#form textarea{min-height:92px;resize:vertical}
+#form [aria-invalid=true]{border-color:#d3122a!important}
+.fl{font-size:15px;font-weight:500;display:block}
+.drop{position:relative;display:block;padding:24px clamp(14px,3vw,28px) 14px;border:2px dashed var(--skyink);background:var(--pale);text-align:center;cursor:pointer}
+.drop.over{background:#c4e8fa}.drop b{display:block;font-size:19px}.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.docs{display:block;margin-top:14px;text-align:left;font-size:16px;line-height:1.55}.docs>span{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid #a9d3e8}.docs em{font-style:normal;font-weight:700;color:#b30f24}
+#flist{list-style:none;margin-top:8px}#flist li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}#flist span{flex:1;overflow-wrap:anywhere}
+.x{flex:none;min-height:44px;padding:0 8px;border:0;background:none;color:#b30f24;font:inherit;font-size:15px;cursor:pointer}
+.add{min-height:44px;margin-top:10px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:inherit;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.kind+.kind{margin-top:28px}.kind h3{font-size:18px;margin:0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.row{display:grid;gap:10px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
+.row.ad{grid-template-columns:minmax(0,1fr) auto}.row.it{grid-template-columns:repeat(6,minmax(0,1fr))}
+.it>:nth-child(1),.it>:nth-child(2){grid-column:span 3}.it>:nth-child(3),.it>:nth-child(4){grid-column:span 2}.it>.x{justify-self:end}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:14px}.who .all{grid-column:1/-1}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;margin-bottom:20px;cursor:pointer}.agree input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink)}
+#err{color:#b30f24;font-weight:700;margin-bottom:12px}#err:empty{display:none}
+#go{width:100%;min-height:60px;font-size:19px}
+#done{margin-top:28px;padding-top:26px;border-top:2px solid var(--ink)}#done h3{font-size:23px;line-height:1.35}
+#done pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pale);padding:18px;margin:16px 0;font:inherit;font-size:15px;max-height:340px;overflow:auto}
+@media(max-width:860px){.est{grid-template-columns:minmax(0,1fr);gap:20px}#form{margin:0 -20px}}
+@media(max-width:560px){.row.it{grid-template-columns:1fr 1fr}.it>:nth-child(n){grid-column:auto}.it>:nth-child(1),.it>:nth-child(6){grid-column:1/-1}.who{grid-template-columns:minmax(0,1fr)}.chips label{padding:0 14px}}
+[hidden]{display:none!important}
+</style>
+<style>
+.ct{background:var(--deep);color:#fff;padding-bottom:56px}
+.ct .lead{color:#d8d5ea}
+.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.ppl article{background:#fff;color:var(--ink);padding:clamp(22px,3vw,34px)}
+.ppl h3{font-size:28px;line-height:1.3}.ppl h3 small{font-size:16px;font-weight:400;margin-left:8px;color:var(--mute)}
+.ppl .tel{display:block;margin:14px 0 2px;font-size:clamp(27px,3.4vw,36px);font-weight:700;letter-spacing:-.02em;text-decoration:none;color:var(--skyink)}
+.ppl p{overflow-wrap:anywhere}
+.ppl .cta{margin-top:20px}.ppl .btn{flex:1 1 130px}
+.k{background:#fee500!important;color:#191600!important}
+.ofc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;line-height:1.6}
+.ofc b{display:block;color:#6fd0fa}
+.bar{display:none}
+@media(max-width:760px){.ppl,.ofc{grid-template-columns:minmax(0,1fr)}.ofc{gap:16px}.ct{padding-bottom:130px}
+.bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;background:#fff;transition:transform .25s}.bar.off{transform:translateY(110%)}.bar .btn{padding:0 6px;white-space:nowrap;border-radius:0;min-height:58px}}
+</style>
+<section class="band ct" id="ask">
+  <h2>재평가할 실익이 있는지부터 물어보십시오</h2>
+  <p class="lead">가지고 계신 자산 목록 파일로도, 직접 입력으로도 간단하게 견적을 요청하실 수 있습니다.</p>
+  <div class="est" id="estimate">
+  <div><h3 class="t">간단하게 견적 내보기</h3><p class="lead">자산 유형을 고르고 내용을 채우시면 견적 요청서가 만들어집니다.</p></div>
+  <form id="form" novalidate>
+    <fieldset><legend>문의할 자산 유형<small>복수 선택 가능</small></legend><div class="chips" id="chips"></div></fieldset>
+    <fieldset><legend>견적 방법</legend>
+      <div class="mode"><label><input type="radio" name="mode" id="m-file" value="file" checked>파일로 첨부</label><label><input type="radio" name="mode" id="m-hand" value="hand">직접 입력</label></div>
+      <div id="p-file">
+        <label class="drop" id="drop"><b>파일 선택</b><span class="docs">
+          <span><strong>공통</strong><span>유형자산명세서 <em>(자산명, 취득일, 취득가액, 수량, 장부상 잔존가액 필히 표기)</em>, 감가상각명세서</span></span>
+          <span><strong>토지·건물</strong><span>토지·건물 목록</span></span>
+          <span><strong>차량운반구</strong><span>차량등록증 또는 건설기계등록증</span></span>
+          <span><strong>선박</strong><span>선박원부, 검사증서, 선박등기부등본, 선박국적증서</span></span></span><input type="file" id="files" multiple accept=".xlsx,.xls,.csv,.pdf,.doc,.docx,.hwp,.hwpx,.jpg,.jpeg,.png,.zip"></label>
+        <ul id="flist"></ul>
+      </div>
+      <div id="p-hand" hidden></div>
+    </fieldset>
+    <fieldset><legend>연락받으실 분</legend>
+      <div class="who">
+        <label class="fl">회사명<input id="w-corp" autocomplete="organization" maxlength="80"></label>
+        <label class="fl">담당자 성함<input id="w-name" autocomplete="name" maxlength="40"></label>
+        <label class="fl">연락처<input id="w-tel" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label class="fl">이메일 (선택)<input id="w-mail" type="email" autocomplete="email" maxlength="80"></label>
+        <label class="fl all">문의 사항 (선택)<textarea id="w-memo" maxlength="1000"></textarea></label>
+      </div>
+    </fieldset>
+    <label class="agree"><input type="checkbox" id="agree"><span>견적 상담을 위한 개인정보 수집·이용에 동의합니다. 수집 항목은 회사명, 성함, 연락처, 이메일이며, 견적 상담에만 이용하고 상담이 끝나면 파기합니다. 동의하지 않으실 수 있으며, 이 경우 전화로 상담해 주십시오.</span></label>
+    <p id="err" role="alert"></p>
+    <button class="btn" id="go" type="submit">견적 요청서 만들기</button>
+    <div id="done" tabindex="-1" hidden></div>
+  </form>
+  </div>
+  <div id="contact">
+  <h3 class="sub">담당자와 바로 상담하기</h3>
+  <div class="ppl">
+    <article><p>총괄 책임</p><h3>유동문<small>지사장, 감정평가사</small></h3>
+      <a class="tel" href="tel:010-9593-7946">010-9593-7946</a><p>mrsh15@kapaland.co.kr</p>
+      <div class="cta"><a class="btn" href="tel:010-9593-7946">전화하기</a><a class="btn k" href="http://qr.kakao.com/talk/8EhMJbhrX96t2Sy69_Mq7IvBVUM-" target="_blank" rel="noopener">카카오톡</a></div></article>
+    <article><p>실무 담당</p><h3>노상진<small>차장</small></h3>
+      <a class="tel" href="tel:010-4546-5728">010-4546-5728</a><p>shtkdwls80@naver.com</p>
+      <div class="cta"><a class="btn" href="tel:010-4546-5728">전화하기</a><a class="btn k" href="http://qr.kakao.com/talk/CzT7N8agiS0HYKc4bDfz_gVySQQ-" target="_blank" rel="noopener">카카오톡</a></div></article>
+  </div>
+  </div>
+  <div class="ofc">
+    <p><b>대표전화</b><a href="tel:055-221-9921">055-221-9921</a></p>
+    <p><b>팩스</b>055-242-8621, 0505-182-4010</p>
+    <p><b>주소</b>경상남도 창원시 마산합포구 3.15대로 188, 3층 (중앙동2가 2-8)</p>
+  </div>
+  <p style="margin-top:44px;font-size:14px;color:#c9c5e0">㈜미래새한감정평가법인 경남지사. 실적과 인력 현황은 회사 업무 안내서 기준입니다.</p>
+</section>
+<div class="bar" id="bar"><a class="btn" href="tel:055-221-9921">전화 055-221-9921</a><a class="btn k" href="http://qr.kakao.com/talk/CzT7N8agiS0HYKc4bDfz_gVySQQ-" target="_blank" rel="noopener">카카오톡 상담</a></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), won=n=>n.toLocaleString('ko-KR'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const arrow='<svg viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 8h31M24 1l7 7-7 7"/></svg>';
+$('flow').innerHTML=[['금리 인상, 이자 부담 증가','부채비율 감소','대출금리 인하를 기대'],['재무구조 악화, 신용등급 하락','자본비율 증가','대외 신용도 상승을 기대'],['시장 악화, 매출 감소','기업가치 재조명','투자 유치에 유리한 재무제표']].map(r=>`<li class="show"><span class="a l">${r[0]}</span><span class="a f3">${arrow}${r[1]}</span><b class="a r"><mark>${r[2]}</mark></b></li>`).join('');
+$('wall').innerHTML=[['woori','우리금융그룹',78],['meritz','메리츠',61],['hdc','HDC자산운용',84],['doosan','두산',84],['hanwha-energy','한화에너지',78],['hanshin','한신공영',84],['samsung-heavy','삼성중공업',80],['hanwha-ocean','한화오션',77],['gs-energy','GS에너지',60],['hanwha-life','한화생명',56],['dongkuk','동국제강',69],['hanchang','한창제지',81],['abl','ABL',59],['taekwang','태광',73],['hyundai','현대',79],['hd-hhi','HD현대중공업',79],['hd-samho','HD현대삼호',74]].map(([f,n,w],i)=>`<li class="a pop" style="--i:${i}"><img src="logos/${f}.png" alt="${n}" style="width:${w}%"></li>`).join('')+'<li class="a pop next" style="--i:19">다음은<br>귀사입니다</li>';
+
+/* 스크롤 등장 효과: 위로 되돌아갔다가 다시 내려오면 다시 재생 */
+if(!calm){let lastRow=-1e4;const fo=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const x=e.target;if(x.classList.contains('in'))continue;if(x.tagName==='LI')lastRow=performance.now();x.style.setProperty('--w',x.classList.contains('keep')?Math.max(0,lastRow+1700-performance.now())+'ms':'0ms');x.classList.add('in')}else if(e.boundingClientRect.top>innerHeight*.8)e.target.classList.remove('in')}},{rootMargin:'0px 0px -14% 0px',threshold:.15});
+  document.querySelectorAll('.show').forEach(x=>{x.classList.add('fx');fo.observe(x)})}
+
+/* 부채비율 계산 */
+const sim=()=>{
+  const D=+$('debt').value,E=+$('eq').value;
+  const B=100,M=+$('mkt').value,G=M-B,E1=E+G;
+  for(const [k,v] of [['mkt',M],['debt',D],['eq',E]]){$(k+'-v').textContent=won(v)+'억원';$(k).setAttribute('aria-valuetext',won(v)+'억원')}
+  const pc=(d,e)=>e>0?won(Math.round(d/e*100))+'%':'자본잠식';
+  $('r0').textContent=pc(D,E);$('r1').textContent=pc(D,E1);
+  const top=(D+E+100)*1.03;
+  const set=(id,v,t)=>{const h=Math.max(v,0)/top*100;$(id).style.height=h+'%';$(id).textContent=h>9?`${t} ${won(v)}억`:''};
+  set('d0',D,'부채');set('e0',E,'자본');set('d1',D,'부채');set('g1',G,'재평가 증가');set('e1',G<0?E1:E,'자본');
+  $('msg').textContent=G>0?`장부에 없던 ${won(G)}억원이 자본으로 드러납니다.`:'현재 시세가 장부가액과 같아 아직 변화가 없습니다.';
+};
+for(const k of ['mkt','debt','eq'])$(k).addEventListener('input',sim);
+sim();
+/* 현재 시세 100억 → 200억 반복 재생: 멈춤 0.9초, 상승 4.2초, 멈춤 2.2초, 복귀 0.9초 */
+let on=!calm,vis=false,at=0,last=0,id=0;const T=[900,5100,7300,8200],sm=x=>x*x*(3-2*x);
+const step=now=>{at=(at+Math.min(now-last,60))%T[3];last=now;
+  const p=at<T[0]?0:at<T[1]?sm((at-T[0])/(T[1]-T[0])):at<T[2]?1:1-sm((at-T[2])/(T[3]-T[2]));
+  $('mkt').value=Math.round(100+100*p);sim();id=on&&vis?requestAnimationFrame(step):0};
+const run=()=>{$('play').textContent=on?'일시정지':'변화 재생';$('view').classList.toggle('run',on);
+  if(on&&vis&&!id){last=performance.now();id=requestAnimationFrame(step)}else if(!on&&id){cancelAnimationFrame(id);id=0}};
+$('play').addEventListener('click',()=>{on=!on;run()});
+$('mkt').addEventListener('input',()=>{on=false;run()});
+$('mkt').addEventListener('pointerdown',()=>{on=false;run()});
+const so=new IntersectionObserver(e=>{vis=e[0].isIntersecting;run()},{threshold:.15});so.observe(document.querySelector('.sim'));run();
+
+/* 수수료: 안내서 표의 금액 그대로 */
+const fees=[[10,1195000,603600],[20,1995000,987600],[30,2795000,1371600],[50,4395000,2139600],[100,7895000,3819600],[200,13895000,6699600],[500,31895000,15339600],[1000,56895000,27339600]];
+const fee=()=>{const [a,s,d]=fees[+$('amt').value];
+  $('amt-v').textContent=won(a)+'억원';$('amt').setAttribute('aria-valuetext',won(a)+'억원');
+  $('f0').textContent=won(s)+'원';$('f1').textContent=won(d)+'원';$('cut').style.setProperty('--d',d/s*100+'%');$('off').textContent='−'+won(s-d)+'원';
+  $('save').textContent=won(s-d);$('pct').textContent=`기준 수수료보다 약 ${Math.round((s-d)/s*100)}% 적습니다.`};
+$('amt').addEventListener('input',()=>{fee();const b=$('fb2');if(b.classList.contains('in')){b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}});fee();
+
+/* 숫자 카운트업 */
+if(!calm){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);const n=+e.target.dataset.n;if(n<2)continue;const t0=performance.now();
+  const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1300));e.target.textContent=Math.round(n*(1-(1-p)**4));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}},{threshold:.6});
+  document.querySelectorAll('[data-n]').forEach(x=>io.observe(x))}
+
+/* 상담 영역에서는 하단 버튼 숨김 */
+const hide=new Set(),bo=new IntersectionObserver(es=>{for(const e of es)hide[e.isIntersecting?'add':'delete'](e.target);$('bar').classList.toggle('off',hide.size>0)},{rootMargin:'0px 0px -35% 0px'});bo.observe($('contact'));bo.observe($('estimate'));
+
+/* ── 간단 견적 ──
+   SEND_URL: 회사 서버의 메일 발송 주소. 넣으면 내용과 첨부파일이 자동으로 전송되고,
+   비어 있으면 요청서를 만들어 방문자가 자기 메일로 보내게 한다.
+   전송 형식: POST multipart/form-data (subject, message, company, name, tel, email, files[]), 성공 시 HTTP 2xx */
+const SEND_URL='',MAIL='shtkdwls80@naver.com',MAXMB=20;
+const KINDS=['토지','건물','구축물','선박','항공기','기계장치','차량운반구','공기구','비품','기타'],PLACE=['토지','건물'];
+const COLS=[['name','자산 명칭','text'],['date','취득일자','date'],['cost','취득가액 (원)','num'],['left','잔존가액 (원)','num'],['qty','수량','num']];
+const st={kinds:[],mode:'file',rows:{},who:{},agree:false};let files=[];
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const comma=s=>{const d=String(s).replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,15);return d.replace(/\B(?=(\d{3})+$)/g,',')};
+const clean=()=>{$('done').hidden=true;$('err').textContent=''};
+$('chips').append(...KINDS.map((k,i)=>el('label',{},el('input',{type:'checkbox',id:'k-'+i,value:k,onchange(){st.kinds=KINDS.filter((_,j)=>$('k-'+j).checked);clean();hand()}}),k)));
+const hand=focus=>{
+  const box=$('p-hand');box.replaceChildren();
+  if(!st.kinds.length){box.append(el('p',{className:'note',textContent:'위에서 자산 유형을 선택하시면 입력란이 나타납니다.'}));return}
+  for(const k of st.kinds){
+    const ki=KINDS.indexOf(k),land=PLACE.includes(k),rows=st.rows[k]??=[{}],wrap=el('div',{className:'kind'},el('h3',{textContent:land?k+' 소재지':k}));
+    rows.forEach((r,n)=>{
+      const f=(key,label,type)=>{const i=el('input',{id:`r-${ki}-${n}-${key}`,type:type==='date'?'date':'text',value:r[key]??'',oninput(){if(type==='num')i.value=comma(i.value);r[key]=i.value;i.removeAttribute('aria-invalid')}});
+        if(type==='num')i.inputMode='numeric';if(type==='date')i.max=today();else i.maxLength=120;
+        if(key==='addr')i.placeholder='예: 경남 창원시 마산합포구 3.15대로 188';return el('label',{className:'fl'},label,i)};
+      const row=el('div',{className:'row '+(land?'ad':'it')},...(land?[f('addr',rows.length>1?`주소 ${n+1}`:'주소')]:COLS.map(c=>f(...c))));
+      if(rows.length>1)row.append(el('button',{type:'button',className:'x',textContent:'삭제',ariaLabel:`${k} ${n+1}번째 삭제`,onclick(){rows.splice(n,1);clean();hand()}}));
+      wrap.append(row)});
+    wrap.append(el('button',{type:'button',className:'add',textContent:land?'주소 추가':k+' 추가',onclick(){rows.push({});clean();hand(`r-${ki}-${rows.length-1}-${land?'addr':'name'}`)}}));
+    box.append(wrap)}
+  if(focus)$(focus)?.focus()};
+const setMode=m=>{st.mode=m;$('m-file').checked=m==='file';$('m-hand').checked=m==='hand';$('p-file').hidden=m!=='file';$('p-hand').hidden=m!=='hand'};
+for(const m of ['file','hand'])$('m-'+m).addEventListener('change',()=>{clean();setMode(m)});
+const fsize=n=>n<1048576?Math.max(1,Math.round(n/1024))+'KB':(n/1048576).toFixed(1)+'MB';
+const listFiles=()=>$('flist').replaceChildren(...files.map((f,i)=>el('li',{},el('span',{textContent:`${f.name} (${fsize(f.size)})`}),el('button',{type:'button',className:'x',textContent:'삭제',ariaLabel:f.name+' 삭제',onclick(){files.splice(i,1);clean();listFiles()}}))));
+const addFiles=l=>{for(const f of l)if(!files.some(g=>g.name===f.name&&g.size===f.size))files.push(f);clean();listFiles()};
+$('files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+for(const t of ['dragenter','dragover'])$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('over')});
+for(const t of ['dragleave','drop'])$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('over');if(t==='drop')addFiles(e.dataTransfer.files)});
+const WHO=['corp','name','tel','mail','memo'];
+for(const k of WHO)$('w-'+k).addEventListener('input',e=>{st.who[k]=e.target.value;e.target.removeAttribute('aria-invalid');clean()});
+$('agree').addEventListener('change',e=>{st.agree=e.target.checked;clean()});
+const filled=r=>Object.values(r).some(v=>String(v).trim());
+const check=()=>{
+  if(!st.kinds.length)return['문의할 자산 유형을 하나 이상 선택해 주십시오.','k-0'];
+  if(st.mode==='file'){if(!files.length)return['첨부할 파일을 선택해 주십시오.','files'];
+    if(SEND_URL&&files.reduce((s,f)=>s+f.size,0)>MAXMB*1048576)return[`첨부파일은 합계 ${MAXMB}MB까지 보낼 수 있습니다.`,'files']}
+  else for(const k of st.kinds){const land=PLACE.includes(k),key=land?'addr':'name',rows=st.rows[k]||[],ki=KINDS.indexOf(k);
+    if(!rows.some(filled))return[land?`${k}의 주소를 입력해 주십시오.`:`${k}의 자산 명칭을 입력해 주십시오.`,`r-${ki}-0-${key}`];
+    const n=rows.findIndex(r=>filled(r)&&!(r[key]||'').trim());if(n>=0)return[`${k} ${n+1}번째 자산의 명칭을 입력해 주십시오.`,`r-${ki}-${n}-${key}`]}
+  for(const [k,m] of [['corp','회사명을'],['name','담당자 성함을'],['tel','연락처를']])if(!(st.who[k]||'').trim())return[m+' 입력해 주십시오.','w-'+k];
+  if(st.who.tel.replace(/\D/g,'').length<8)return['연락처를 다시 확인해 주십시오.','w-tel'];
+  if((st.who.mail||'').trim()&&!/^\S+@\S+\.\S+$/.test(st.who.mail.trim()))return['이메일 주소를 다시 확인해 주십시오.','w-mail'];
+  if(!st.agree)return['개인정보 수집·이용에 동의해 주십시오.','agree']};
+const letter=()=>{const w=k=>(st.who[k]||'').trim(),L=['[자산재평가 간단 견적 요청]','','회사명: '+w('corp'),'담당자: '+w('name'),'연락처: '+w('tel')];
+  if(w('mail'))L.push('이메일: '+w('mail'));L.push('문의 자산: '+st.kinds.join(', '));
+  if(st.mode==='file')L.push('','■ 첨부파일',...files.map((f,i)=>`${i+1}. ${f.name}`));
+  else for(const k of st.kinds){L.push('','■ '+k);(st.rows[k]||[]).filter(filled).forEach((r,i)=>L.push(`${i+1}. `+(PLACE.includes(k)?r.addr.trim():[r.name.trim(),r.date&&'취득일자 '+r.date,r.cost&&`취득가액 ${r.cost}원`,r.left&&`잔존가액 ${r.left}원`,r.qty&&'수량 '+r.qty].filter(Boolean).join(' / '))))}
+  if(w('memo'))L.push('','■ 문의 사항',w('memo'));return L.join('\n')};
+const show=(...k)=>{$('done').replaceChildren(...k);$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})};
+const byHand=(text,subject,why)=>{
+  const enc=encodeURIComponent(text),long=enc.length>1800,n=st.mode==='file'?files.length:0;
+  const copy=(t,b,l)=>navigator.clipboard?.writeText(t).then(()=>{b.textContent='복사했습니다';setTimeout(()=>b.textContent=l,2000)},()=>{b.textContent='아래 내용을 길게 눌러 복사해 주십시오'});
+  const c1=el('button',{type:'button',className:'btn',textContent:'내용 복사',onclick(){copy(text,c1,'내용 복사')}});
+  const c2=el('button',{type:'button',className:'btn o',textContent:'메일 주소 복사',onclick(){copy(MAIL,c2,'메일 주소 복사')}});
+  const a=el('a',{className:'btn o',textContent:'메일 앱 열기',href:`mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${long?encodeURIComponent('복사한 견적 요청 내용을 여기에 붙여넣어 주십시오.'):enc}`,onclick(){if(long)navigator.clipboard?.writeText(text).catch(()=>{})}});
+  show(el('h3',{textContent:why||'요청서가 준비됐습니다. 메일로 보내 주십시오'}),
+    el('p',{style:'margin-top:8px',textContent:`아직 전송되지 않았습니다. 아래 내용을 ${MAIL}로 보내 주시면 접수됩니다.`+(n?` 선택하신 파일 ${n}개는 메일에 직접 첨부해 주십시오.`:'')}),
+    el('pre',{textContent:text}),el('div',{className:'cta'},c1,c2,a))};
+if(SEND_URL)$('go').textContent='견적 요청 보내기';
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();clean();const bad=check();
+  if(bad){$('err').textContent=bad[0];const x=$(bad[1]);x?.setAttribute('aria-invalid','true');x?.focus();return}
+  const text=letter(),subject=`[견적 요청] ${st.who.corp.trim()} (${st.kinds.join(', ')})`;
+  if(!SEND_URL)return byHand(text,subject);
+  const go=$('go'),fd=new FormData();for(const [k,v] of [['subject',subject],['message',text],['company',st.who.corp],['name',st.who.name],['tel',st.who.tel],['email',st.who.mail||'']])fd.append(k,v);
+  if(st.mode==='file')files.forEach(f=>fd.append('files[]',f));
+  go.disabled=true;go.textContent='보내는 중입니다';
+  try{const r=await fetch(SEND_URL,{method:'POST',body:fd});if(!r.ok)throw 0;
+    show(el('h3',{textContent:'견적 요청이 접수됐습니다'}),el('p',{style:'margin-top:8px',textContent:'담당자가 확인한 뒤 남겨 주신 연락처로 연락드리겠습니다.'}));
+  }catch{byHand(text,subject,'자동 전송에 실패했습니다. 메일로 보내 주십시오')}
+  go.disabled=false;go.textContent='견적 요청 보내기'});
+hand();
+
+/* 새 버전으로 바뀌어도 입력 중인 내용 유지 (첨부파일은 브라우저 제한으로 다시 선택) */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({st,sl:['debt','eq','amt'].map(i=>$(i).value)}));
+const back=d=>{if(!d?.st)return;Object.assign(st,d.st);KINDS.forEach((k,j)=>$('k-'+j).checked=st.kinds.includes(k));setMode(st.mode);hand();
+  for(const k of WHO)$('w-'+k).value=st.who[k]||'';$('agree').checked=st.agree;['debt','eq','amt'].forEach((i,n)=>{if(d.sl?.[n])$(i).value=d.sl[n]});sim();fee()};
+hot?.ready?hot.ready(back):back(hot?.data);
+
+/* 첫 화면: 솟아오르는 토지 */
+const cv=$('land'),c=cv.getContext('2d'),N=13,A=5,Z=7;let W=0,H=0,tw=0,ox=0,oy=0,px=-99,py=-99,seen=true,raf=0,start=performance.now();
+const size=()=>{const r=cv.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*k;cv.height=H*k;c.setTransform(k,0,0,k,0,0);
+  tw=Math.min(W/7.6,H/6.2);ox=W/2;oy=H*.6-N*tw/4;if(calm||!raf)draw(calm?1e6:performance.now()-start)};
+const P=(i,j,h)=>[ox+(i-j)*tw/2,oy+(i+j)*tw/4-h];
+const poly=(p,f)=>{c.fillStyle=f;c.beginPath();p.forEach((q,n)=>n?c.lineTo(...q):c.moveTo(...q));c.closePath();c.fill()};
+const box=(i,j,s,b,h,t,l,r)=>{const g=s>1?.06:.05,a=i+g,d=j+g,e=i+s-g,f=j+s-g;
+  poly([P(a,f,b),P(e,f,b),P(e,f,h),P(a,f,h)],l);poly([P(e,d,b),P(e,f,b),P(e,f,h),P(e,d,h)],r);poly([P(a,d,h),P(e,d,h),P(e,f,h),P(a,f,h)],t)};
+const tag=(x,y,dir,a,b)=>{const L=tw*.55;c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.moveTo(x,y);c.lineTo(x+dir*L,y);c.stroke();
+  c.fillStyle='#fff';c.textAlign=dir>0?'left':'right';const s=Math.max(20,Math.min(30,tw*.4)),X=x+dir*(L+8);
+  c.font='500 14px "IBM Plex Sans KR","Malgun Gothic",sans-serif';c.fillText(a,X,y-s*.62);c.font=`700 ${s}px "IBM Plex Sans KR","Malgun Gothic",sans-serif`;c.fillText(b,X,y+s*.42)};
+function draw(t){
+  c.clearRect(0,0,W,H);
+  const cell=(i,j)=>{const [x,y]=P(i+.5,j+.5,0);if(W>500&&x<tw/2)return;const near=Math.max(0,1-Math.hypot(x-px,(y-py)*1.6)/(tw*2.2));
+    const w=(Math.sin(i*1.7+j*2.3)+1)*.13+(Math.sin(t/1100-(i+j)*.55)+1)*.13,h=tw*(.08+w+near*.75);
+    box(i,j,1,0,h,near>.15?'#5a50a0':(i*7+j*3)%5==0?'#443b85':'#372f72','#2a2360','#241d55')};
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(i<A||j<A)cell(i,j);
+  const u=tw*1.1,q=t%T[3],g=calm?1:q<T[0]?0:q<T[1]?sm((q-T[0])/(T[1]-T[0])):q<T[2]?1:1-sm((q-T[2])/(T[3]-T[2])),b=u,top=b+u*g;
+  if(g>0)box(A,A,3,b,top,'#5cc9f7','#00a0e3','#0082ba');
+  box(A,A,3,0,b,g>0?'#00000000':'#ffffff','#f4f3fa','#c6c2dc');
+  for(let i=A;i<N;i++)for(let j=A;j<N;j++)if(i>Z||j>Z)cell(i,j);
+  const l=P(A,A+3,b),r=P(A+3,A,top);
+  tag(l[0],l[1],-1,'장부가액','100억원');
+  if(g>.02)tag(r[0],r[1],1,'현재 시세',Math.round(100+100*g)+'억원');
+}
+const loop=now=>{draw(Math.max(0,now-start));raf=seen&&!document.hidden?requestAnimationFrame(loop):0};
+const go=()=>{if(!calm&&!raf&&seen&&!document.hidden)raf=requestAnimationFrame(loop)};
+const mv=e=>{const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top};
+cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);cv.addEventListener('pointerleave',()=>{px=py=-99});
+const ro=new ResizeObserver(size);ro.observe(cv);
+const vo=new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()});vo.observe(cv);
+document.addEventListener('visibilitychange',go);
+document.fonts?.ready.then(()=>{if(calm)draw(1e6)});go();
+
+/* 인트로: 심볼 조립 → 첫 문구 → 심볼이 왼쪽으로 이동 → 둘째 문구 → 심볼이 상단 로고 자리로. 약 4초, 화면을 누르거나 스크롤하면 건너뜀 */
+if(document.documentElement.classList.contains('intro')){
+  const box=$('intro'),mk=$('mk'),io='cubic-bezier(.65,0,.2,1)',out='cubic-bezier(.16,.8,.24,1)',evs=['pointerdown','wheel','touchmove','keydown'];let ended=false;
+  const an=(el,k,duration,delay,easing=out)=>el.animate(k,{duration,delay,easing,fill:'both'});
+  const [low,upp,navy]=mk.children,a=$('s1').children,b=$('s2').children;
+  an(low,[{transform:'translate(-200px,120px)'},{transform:'none'}],650,80);
+  an(upp,[{transform:'translate(-120px,-60px)'},{transform:'none'}],600,200);
+  an(navy,[{transform:'translate(0,-205px)'},{transform:'none'}],650,300);
+  const at1='translateX(8.3em)',move=an(mk,[{transform:at1},{transform:'translateX(0)'}],650,1850,io);
+  [...a].forEach((s,i)=>{an(s,[{opacity:0,transform:'translateX(-1.2em)'},{opacity:1,transform:'none'}],550,600+i*160);
+    s.animate([{opacity:1},{opacity:0}],{duration:200,delay:1700,fill:'forwards'})});
+  [...b].forEach((s,i)=>an(s,[{opacity:0,transform:'translateX(-.8em)'},{opacity:1,transform:'none'}],500,2250+i*170));
+  const end=()=>{if(ended)return;ended=true;clearTimeout(timer);evs.forEach(x=>removeEventListener(x,end));
+    const f=mk.getBoundingClientRect(),g=$('hlogo').getBoundingClientRect(),n=getComputedStyle(mk).transform,o=n==='none'?0:new DOMMatrix(n).e,s=g.width/f.width;
+    $('skip').style.visibility='hidden';
+    for(const q of [$('s1'),$('s2')])an(q,[{opacity:1},{opacity:0}],180,0);
+    an(mk,[{transform:`translate(${o}px,0) scale(1)`},{transform:`translate(${o+g.left-f.left}px,${g.top-f.top}px) scale(${s})`}],700,0,io);
+    an(box.querySelector('.sheet'),[{transform:'none'},{transform:'translateY(-100%)'}],700,120,io).onfinish=()=>{box.remove();document.documentElement.classList.remove('intro')};
+    start=performance.now()+300};
+  const timer=setTimeout(end,3900);evs.forEach(x=>addEventListener(x,end,{passive:true}));
+}
+}
+</script>
+</body>
+</html>
